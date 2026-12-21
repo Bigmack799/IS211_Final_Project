@@ -1,0 +1,70 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Category{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-6">
+
+        <h1 class="mb-2">Create New Category</h1>
+
+        <p class="text-muted mb-4">
+            Organize your blog articles by topic.
+        </p>
+
+        <div class="card shadow-sm">
+
+            <div class="card-body p-4">
+
+                <form method="POST"
+                      action="{{ url_for('add_category') }}">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div class="mb-4">
+
+                        <label for="name" class="form-label">
+                            Category Name
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="name"
+                               name="name"
+                               maxlength="100"
+                               value="{{ request.form.get('name', '') }}"
+                               placeholder="Enter category name"
+                               required>
+
+                    </div>
+
+                    <div class="d-flex gap-2">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Save Category
+                        </button>
+
+                        <a href="{{ url_for('dashboard') }}"
+                           class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

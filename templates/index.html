@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<section class="hero-section p-5 mb-5 rounded">
+
+    <p class="text-uppercase small">
+        Manufacturing | Data | Technology
+    </p>
+
+    <h1 class="display-5 fw-bold">
+        Where Quality Meets Technology
+    </h1>
+
+    <p class="lead">
+        Exploring manufacturing quality, information
+        systems, data analytics, cybersecurity,
+        and professional development.
+    </p>
+
+</section>
+
+<h2 class="mb-4">Latest Articles</h2>
+
+<div class="row g-4">
+
+    {% for post in posts %}
+
+        <div class="col-md-6">
+
+            <article class="card h-100 shadow-sm">
+
+                <div class="card-body">
+
+                    <span class="badge bg-primary mb-3">
+                        {{ post.category or "General" }}
+                    </span>
+
+                    <h3 class="card-title">
+                        {{ post.title }}
+                    </h3>
+
+                    <p class="text-muted small">
+                        By {{ post.author }}
+                        | {{ post.published_date }}
+                    </p>
+
+                    <div class="card-text">
+                        {{ post.content }}
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    {% else %}
+
+        <div class="col-12">
+
+            <div class="alert alert-info">
+
+                No articles have been published yet.
+                Please check back soon.
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

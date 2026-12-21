@@ -1,0 +1,59 @@
+/* IS 211 Final Project */
+/* Quality & Technology Insights */
+
+body {
+    background-color: #f4f6f9;
+    color: #243447;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.hero-section {
+    background: linear-gradient(
+        135deg,
+        #142536,
+        #315d85
+    );
+    color: #ffffff;
+}
+
+.hero-section p {
+    color: #dbeafe;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card h2 {
+    color: #315d85;
+    font-weight: 700;
+}
+
+.btn-primary {
+    background-color: #315d85;
+    border-color: #315d85;
+}
+
+.btn-primary:hover {
+    background-color: #244764;
+    border-color: #244764;
+}
+
+.table {
+    background-color: #ffffff;
+}
+
+footer {
+    font-size: 0.9rem;
+}
